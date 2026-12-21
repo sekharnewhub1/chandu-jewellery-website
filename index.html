@@ -95,4 +95,10 @@
     document.querySelector('.catalog-close').addEventListener('click',function(){catalog.classList.remove('open');document.getElementById('collection').scrollIntoView({behavior:'smooth'});});
   });
 </script>
+<script>
+  document.addEventListener('DOMContentLoaded',function(){
+    var routes={'Chains & Lockets':'chains','Silver Anklets':'anklets','Silver Gifts':'gifts','Special Orders':'orders'};
+    document.querySelectorAll('#collection .card,#categories .card').forEach(function(card){card.addEventListener('click',function(e){var name=(card.querySelector('h3')||{}).textContent.trim();var key=routes[name]||((name.indexOf('Women')>=0)?'chains':(name.indexOf('Wedding')>=0||name.indexOf('Baby')>=0)?'gifts':(name.indexOf('Articles')>=0)?'gifts':null);if(key){e.preventDefault();window.location.href='catalogue.html?category='+key;}});});
+  });
+</script>
 </body></html>
