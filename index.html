@@ -61,14 +61,6 @@
       a.href='https://wa.me/'+phone+'?text='+encodeURIComponent(message); a.textContent='WhatsApp Enquiry'; parent.appendChild(a);
     }
     var hero=document.querySelector('.hero .actions'); addButton(hero,'Hello Chandu Jewellery, I want to enquire about your silver collection.');
-    document.querySelectorAll('.card').forEach(function(card){
-      var title=(card.querySelector('h3')||{}).textContent||'silver collection';
-      addButton(card,'Hello Chandu Jewellery, I want to enquire about '+title+'.');
-    });
-    document.querySelectorAll('.feature-box').forEach(function(box){
-      var title=(box.querySelector('h3')||{}).textContent||'silver products';
-      addButton(box,'Hello Chandu Jewellery, I want to enquire about '+title+'.');
-    });
   });
 </script>
 <script>
