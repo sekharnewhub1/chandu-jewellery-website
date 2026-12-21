@@ -7,14 +7,14 @@
 <main class="wrap"><section class="hero"><div class="eyebrow">Quick enquiry catalogue</div><h1 id="title">Chains & Lockets</h1><p id="intro">Select the designs you like. We will confirm current price, weight and availability on WhatsApp.</p></section><section id="grid" class="grid"></section><div class="footer"><button id="send" class="wa" disabled>Send selected enquiry on WhatsApp</button><span class="note">Select one or more products to continue.</span></div></main>
 <script>
 const sets={
- 'chains':{title:'Chains & Lockets',items:[['Classic Silver Chain','commons-chain.jpg'],['Silver Locket Design 01','gallery-ornament-1.avif'],['Silver Locket Design 02','gallery-ornament-2.jfif']]},
+ 'chains':{title:'Chains & Lockets',items:[['Classic Silver Chain','commons-chain.jpg'],['Silver Pendant Locket','locket.png'],['Silver Heart Locket','locket.png']]},
  'anklets':{title:'Silver Anklets',items:[['Traditional Silver Anklets','commons-anklets.jpg'],['Designer Payal','gallery-anklets.jpg'],['Bell Anklets','gallery-ornament-3.avif']]},
- 'gifts':{title:'Silver Gifts',items:[['Silver Bowl Gift','gallery-ornament-1.avif'],['Silver Glass Gift','gallery-ornament-2.jfif'],['Silver Kundulu Gift','gallery-ornament-3.avif']]},
- 'women':{title:'Women’s Jewellery',items:[['Daily Wear Silver Chain','commons-chain.jpg'],['Women’s Silver Locket','gallery-ornament-1.avif'],['Traditional Silver Ornament','gallery-ornament-2.jfif']]},
- 'wedding':{title:'Wedding Gifts',items:[['Wedding Silver Gift Set','gallery-ornament-1.avif'],['Silver Couple Gift','gallery-chain.jpg'],['Traditional Wedding Article','gallery-ornament-3.avif']]},
- 'baby':{title:'Baby Gifts',items:[['Baby Silver Bowl','gallery-ornament-2.jfif'],['Baby Silver Glass','gallery-ornament-3.avif'],['Baby Function Gift','gallery-ornament-1.avif']]},
- 'articles':{title:'Silver Articles',items:[['Silver Bowl','gallery-ornament-1.avif'],['Silver Glass','gallery-ornament-2.jfif'],['Silver Kundulu','gallery-ornament-3.avif']]},
- 'orders':{title:'Special Orders',items:[['Wedding Silver Gift','gallery-ornament-1.avif'],['Baby Function Gift','gallery-ornament-2.jfif'],['Pooja Silver Article','gallery-ornament-3.avif']]}
+ 'gifts':{title:'Silver Gifts',items:[['Silver Bowl Gift','baby-bowl.png'],['Silver Glass Gift','baby-glass.png'],['Silver Kundulu Gift','kundulu.png']]},
+ 'women':{title:'Women’s Jewellery',items:[['Daily Wear Silver Chain','commons-chain.jpg'],['Women’s Silver Locket','locket.png'],['Traditional Silver Anklet','gallery-anklets.jpg']]},
+ 'wedding':{title:'Wedding Gifts',items:[['Wedding Silver Gift Set','kundulu.png'],['Silver Couple Rings','couple-rings.png'],['Traditional Wedding Silver Bowl','baby-bowl.png']]},
+ 'baby':{title:'Baby Gifts',items:[['Baby Silver Bowl','baby-bowl.png'],['Baby Silver Glass','baby-glass.png'],['Baby Function Gift','kundulu.png']]},
+ 'articles':{title:'Silver Articles',items:[['Silver Bowl','baby-bowl.png'],['Silver Glass','baby-glass.png'],['Silver Kundulu','kundulu.png']]},
+ 'orders':{title:'Special Orders',items:[['Wedding Silver Gift Set','couple-rings.png'],['Baby Silver Gift Set','baby-bowl.png'],['Pooja Silver Kundulu','kundulu.png']]}
 };
 const key=(new URLSearchParams(location.search).get('category')||'chains').toLowerCase();const set=sets[key]||sets.chains;document.getElementById('title').textContent=set.title;const grid=document.getElementById('grid');
 set.items.forEach((p,i)=>{const el=document.createElement('article');el.className='product';el.innerHTML='<img src="assets/'+p[1]+'" alt="'+p[0]+'"><div class="body"><h2>'+p[0]+'</h2><p>Call or WhatsApp for current price and availability.</p><label class="select"><input type="checkbox" data-name="'+p[0]+'"> Select this product</label></div>';grid.appendChild(el)});
