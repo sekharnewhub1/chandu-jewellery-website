@@ -69,4 +69,30 @@
     document.querySelectorAll('span').forEach(function(s){if(s.textContent.trim()==='Pattilu / payal')s.textContent='Silver Anklets';});
   });
 </script>
+<style>
+  #catalog-view{display:none;background:linear-gradient(135deg,#171b28,#2b1c3d);border-top:1px solid #e4b96e55;padding:72px 0;color:#fff}
+  #catalog-view.open{display:block}.catalog-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:30px}.catalog-head h2{margin:8px 0;font:600 52px/.95 'Cormorant Garamond',serif}.catalog-head p{color:#c8c4c9;max-width:430px}.catalog-close{border:1px solid #e4b96e;background:transparent;color:#fff;border-radius:999px;padding:11px 18px;cursor:pointer}.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.product-card{background:#ffffff0c;border:1px solid #ffffff1c;border-radius:16px;overflow:hidden;position:relative}.product-card img{width:100%;height:220px;object-fit:cover;display:block}.product-card-body{padding:18px}.product-card h3{margin:0 0 4px;font:600 27px 'Cormorant Garamond',serif}.product-card p{margin:0;color:#bdb9bf;font-size:13px}.product-card label{display:flex;gap:9px;align-items:center;margin-top:15px;color:#f5d79d;font-size:12px;font-weight:700;cursor:pointer}.product-card input{accent-color:#e4b96e;width:17px;height:17px}.catalog-footer{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:28px}.catalog-footer small{color:#c8c4c9}.catalog-whatsapp{border:0;border-radius:999px;background:#25d366;color:#07140c;padding:14px 21px;font-weight:800;cursor:pointer}.catalog-whatsapp:disabled{opacity:.45;cursor:not-allowed}@media(max-width:760px){.catalog-head{display:block}.catalog-head h2{font-size:44px}.catalog-close{margin-top:15px}.product-grid{grid-template-columns:1fr 1fr}}@media(max-width:430px){.product-grid{grid-template-columns:1fr}}
+</style>
+<section id="catalog-view"><div class="wrap"><div class="catalog-head"><div><div class="eyebrow">Quick enquiry catalogue</div><h2 id="catalog-title">Select your silver pieces.</h2><p id="catalog-subtitle">Choose one or more products, then send your enquiry directly on WhatsApp.</p></div><button class="catalog-close" type="button">Back to collections</button></div><div id="product-grid" class="product-grid"></div><div class="catalog-footer"><button id="catalog-whatsapp" class="catalog-whatsapp" type="button" disabled>Send selected enquiry on WhatsApp</button><small>Prices are shared on WhatsApp after availability and weight confirmation.</small></div></div></section>
+<script>
+  document.addEventListener('DOMContentLoaded',function(){
+    var catalog=document.getElementById('catalog-view'), grid=document.getElementById('product-grid'), title=document.getElementById('catalog-title'), sub=document.getElementById('catalog-subtitle'), send=document.getElementById('catalog-whatsapp');
+    var products={
+      'Chains & Lockets':[['Classic Silver Chain','gallery-chain.jpg'],['Silver Locket Design 01','gallery-ornament-1.avif'],['Silver Locket Design 02','gallery-ornament-2.jfif']],
+      'Silver Anklets':[['Traditional Silver Anklets','gallery-ornament-3.avif'],['Designer Payal','gallery-anklets.jpg'],['Bell Anklets','gallery-ornament-3.avif']],
+      'Silver Gifts':[['Silver Bowl Gift','gallery-ornament-1.avif'],['Silver Glass Gift','gallery-ornament-2.jfif'],['Silver Kundulu Gift','gallery-ornament-3.avif']],
+      'Special Orders':[['Wedding Silver Gift','gallery-ornament-1.avif'],['Baby Function Gift','gallery-ornament-2.jfif'],['Pooja Silver Article','gallery-ornament-3.avif']]
+    };
+    function openCatalog(name){
+      var items=products[name]||products['Chains & Lockets']; title.textContent=name; sub.textContent='Select the products you like, then send your enquiry directly on WhatsApp.'; grid.innerHTML='';
+      items.forEach(function(item,i){var card=document.createElement('article');card.className='product-card';card.innerHTML='<img src="assets/'+item[1]+'" alt="'+item[0]+'"><div class="product-card-body"><h3>'+item[0]+'</h3><p>Call or WhatsApp for current price and availability.</p><label><input type="checkbox" data-product="'+item[0]+'"> Select this product</label></div>';grid.appendChild(card);});
+      catalog.classList.add('open');catalog.scrollIntoView({behavior:'smooth',block:'start'});send.disabled=true;
+    }
+    document.querySelectorAll('#collection .card').forEach(function(card){card.style.cursor='pointer';card.addEventListener('click',function(){openCatalog((card.querySelector('h3')||{}).textContent.trim());});});
+    document.querySelectorAll('#categories .card').forEach(function(card){card.addEventListener('click',function(e){e.preventDefault();var text=(card.querySelector('h3')||{}).textContent.trim();openCatalog(text.indexOf('Women')>=0?'Chains & Lockets':text.indexOf('Silver Articles')>=0?'Silver Gifts':text);});});
+    grid.addEventListener('change',function(){send.disabled=!grid.querySelector('input:checked');});
+    send.addEventListener('click',function(){var chosen=[].map.call(grid.querySelectorAll('input:checked'),function(x){return x.dataset.product;});if(!chosen.length)return;var msg='Hello Chandu Jewellery, I want to enquire about:%0A- '+chosen.join('%0A- ');window.open('https://wa.me/918328634845?text='+msg,'_blank');});
+    document.querySelector('.catalog-close').addEventListener('click',function(){catalog.classList.remove('open');document.getElementById('collection').scrollIntoView({behavior:'smooth'});});
+  });
+</script>
 </body></html>
