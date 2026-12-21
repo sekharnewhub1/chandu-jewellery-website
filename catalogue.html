@@ -10,6 +10,10 @@ const sets={
  'chains':{title:'Chains & Lockets',items:[['Classic Silver Chain','gallery-chain.jpg'],['Silver Locket Design 01','gallery-ornament-1.avif'],['Silver Locket Design 02','gallery-ornament-2.jfif']]},
  'anklets':{title:'Silver Anklets',items:[['Traditional Silver Anklets','gallery-ornament-3.avif'],['Designer Payal','gallery-anklets.jpg'],['Bell Anklets','gallery-ornament-3.avif']]},
  'gifts':{title:'Silver Gifts',items:[['Silver Bowl Gift','gallery-ornament-1.avif'],['Silver Glass Gift','gallery-ornament-2.jfif'],['Silver Kundulu Gift','gallery-ornament-3.avif']]},
+ 'women':{title:'Women’s Jewellery',items:[['Daily Wear Silver Chain','gallery-chain.jpg'],['Women’s Silver Locket','gallery-ornament-1.avif'],['Traditional Silver Ornament','gallery-ornament-2.jfif']]},
+ 'wedding':{title:'Wedding Gifts',items:[['Wedding Silver Gift Set','gallery-ornament-1.avif'],['Silver Couple Gift','gallery-ornament-2.jfif'],['Traditional Wedding Article','gallery-ornament-3.avif']]},
+ 'baby':{title:'Baby Gifts',items:[['Baby Silver Bowl','gallery-ornament-1.avif'],['Baby Silver Glass','gallery-ornament-2.jfif'],['Baby Function Gift','gallery-ornament-3.avif']]},
+ 'articles':{title:'Silver Articles',items:[['Silver Bowl','gallery-ornament-1.avif'],['Silver Glass','gallery-ornament-2.jfif'],['Silver Kundulu','gallery-ornament-3.avif']]},
  'orders':{title:'Special Orders',items:[['Wedding Silver Gift','gallery-ornament-1.avif'],['Baby Function Gift','gallery-ornament-2.jfif'],['Pooja Silver Article','gallery-ornament-3.avif']]}
 };
 const key=(new URLSearchParams(location.search).get('category')||'chains').toLowerCase();const set=sets[key]||sets.chains;document.getElementById('title').textContent=set.title;const grid=document.getElementById('grid');
