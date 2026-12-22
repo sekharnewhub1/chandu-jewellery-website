@@ -17,30 +17,80 @@ Ee list lo unna items future website updates kosam note chesam. Original photos 
 
 > Ee plan website kosam kaadu. Chandu Jewellery customers, enquiries, sales, mariyu local visibility penchadaniki.
 
-### Week 1 — Store content and product catalogue
+### Days 1–7 — Website development (current priority)
 
-- [ ] Collect original store and product photos; group them by category.
-- [ ] Confirm product names, weight, purity, current availability, and which details can be published.
-- [ ] Replace sample photos and correct any product/category mismatches.
+- [x] Build the premium homepage, category navigation, catalogue, enquiry flow, FAQ, offers, and contact details.
+- [ ] Finish product categories: Chains & Lockets, Pattilu & Matlu, Payal/Kolusu, Mettelu, Vanki/Vaddanam, wedding/baby gifts, and silver articles.
+- [ ] Ensure each category has product name, short description, weight/size when confirmed, Call and WhatsApp actions, and “Call/WhatsApp for current price”.
+- [ ] Confirm shop phone, timings, address, Google Maps, local delivery, and store pickup details.
+- [ ] Test category navigation, enquiry actions, maps, and mobile layout before moving to photo work.
 
-### Week 2 — Product pages and enquiry flow
+### Days 8–10 — Original photos and gallery
 
-- [ ] Build individual product pages with multiple photos and confirmed product details.
-- [ ] Add related products and verify that selected product links and names reach WhatsApp.
-- [ ] Test product enquiries on desktop and mobile, including multiple selections.
+- [ ] Collect shop board, entrance, shop interior, counter, product, and gift-packing photos.
+- [ ] Use actual shop/product photos only; get permission before using customer faces.
+- [ ] Upload clean, bright, consistently cropped photos to the website, Google Business Profile, and WhatsApp catalogue.
 
-### Week 3 — Trust, location, and language
+### Days 11–14 — WhatsApp Business catalogue
 
-- [ ] Add real Google reviews or customer-approved testimonials.
-- [ ] Confirm the exact Google Maps pin and update direction links.
-- [ ] Complete and review Telugu translations across all website pages.
+- [ ] Set up/complete the shop WhatsApp Business profile with name, address, hours, website, and description.
+- [ ] Organize catalogue categories: chains, lockets, Pattilu/Matlu, Payal/Kolusu, Mettelu, wedding gifts, baby gifts, bowls/glasses/Kundulu.
+- [ ] Add photo, name, product code, confirmed weight/size, price-on-enquiry, and availability to each item.
 
-### Week 4 — Tracking and final review
+### Days 15–17 — Online order process
 
-- [ ] Connect Google Analytics after receiving the Measurement ID.
-- [ ] Test the enquiry form and confirm submissions appear in the connected Google Sheet.
-- [ ] Review stock labels and offers with current store information.
-- [ ] Check mobile layout, links, product images, and contact details; publish the finished updates.
+- [ ] Define customer flow: website photo → WhatsApp enquiry → price confirmation → payment → delivery/store pickup.
+- [ ] Agree an order message template with name, product/code, quantity, address, and delivery or pickup choice.
+- [ ] Confirm availability, weight, current price, delivery fee/time, payment method, and exchange terms for each order.
+- [ ] Set the store’s process for verifying payment before dispatching high-value products.
+
+### Days 18–20 — Local delivery
+
+- [ ] Start with Vizianagaram town and define store pickup, local home delivery, eligible same-day areas, and charges.
+- [ ] Publish delivery terms only after the shop confirms them; clarify advance payment requirements for high-value orders.
+
+### Days 21–23 — Customer database
+
+- [ ] Set up a private Google Sheet/Excel tracker for name, phone, location, purchase/product, date, occasion reminders, preferred category, and last contact.
+- [ ] Define useful customer labels and obtain permission before sending promotional WhatsApp updates.
+- [ ] Use relevant occasion/new-collection messages sparingly; avoid daily promotional messages.
+
+### Days 24–26 — Smart offers
+
+- [ ] Check stock and margins before publishing any combo, referral, birthday, festival, or delivery offer.
+- [ ] Consider bowl/glass/spoon, Pattilu/Matlu, wedding, baby, festival, and gift-packing combinations.
+- [ ] Put actual terms and expiry dates on the website; don't advertise unconfirmed offers.
+
+### Days 27–28 — Local marketing
+
+- [ ] Share the website through Google Business Profile, WhatsApp Status, shop QR code, visiting cards, banner, and existing customers.
+- [ ] Prepare a short launch message with the catalogue link, key categories, and Vizianagaram enquiry details.
+- [ ] Create an official Instagram account later if the shop wants one; don't use an unrelated account.
+
+### Days 29–30 — Testing and launch
+
+- [ ] Test category links, call, WhatsApp, Maps, address, timings, mobile layout, photos, delivery information, and message content.
+- [ ] Ask at least five people to try the enquiry/order flow and fix issues they find.
+- [ ] Review first-month goals: 30 real photos, 20 products, 20 WhatsApp enquiries, 5 local online orders, 10 genuine reviews, 5 repeat customers, 3 referrals, and 1 gifting/festival campaign.
+- [ ] Treat targets as goals, not guaranteed outcomes; measure actual results and choose next month’s focus.
+
+### Long-term growth system
+
+- [ ] Google Business Profile → local discovery and directions.
+- [ ] Website → online showroom and category/product information.
+- [ ] WhatsApp Business → enquiries, catalogue, order coordination, and customer replies.
+- [ ] Customer database → consent-based reminders and repeat business.
+- [ ] Genuine reviews and referrals → local trust and word of mouth.
+- [ ] Useful offers and seasonal collections → relevant customer interest.
+- [ ] After these basics work reliably, consider official Instagram, carefully targeted local ads, online payment, and delivery outside Vizianagaram.
+
+### How Codex will help with this plan
+
+- [ ] Work through the plan in order with the user and track completed items here.
+- [ ] Help prepare website copy, category/product descriptions, photo checklists, WhatsApp templates, QR destinations, and social post drafts.
+- [ ] Help organize the enquiry/order spreadsheet and explain setup steps; use only store-confirmed details for prices, delivery, stock, and policies.
+- [ ] Review each stage with the user, update this checklist, and fix website/code changes when requested.
+- [ ] Before sending public messages, publishing claims, or changing customer-facing offers, get the user's confirmed wording/details.
 
 ## 30-day jewellery business growth plan
 
