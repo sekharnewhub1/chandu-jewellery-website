@@ -114,7 +114,7 @@
     document.querySelectorAll('#collection .card').forEach(function(card){card.style.cursor='pointer';card.addEventListener('click',function(){openCatalog((card.querySelector('h3')||{}).textContent.trim());});});
     document.querySelectorAll('#categories .card').forEach(function(card){card.addEventListener('click',function(e){e.preventDefault();var text=(card.querySelector('h3')||{}).textContent.trim();openCatalog(text.indexOf('Women')>=0?'Chains & Lockets':text.indexOf('Silver Articles')>=0?'Silver Gifts':text);});});
     grid.addEventListener('change',function(){send.disabled=!grid.querySelector('input:checked');});
-    send.addEventListener('click',function(){var chosen=[].map.call(grid.querySelectorAll('input:checked'),function(x){return x.dataset.product;});if(!chosen.length)return;var msg='Hello Chandu Jewellery, I want to enquire about:%0A- '+chosen.join('%0A- ');window.open('https://wa.me/918328634845?text='+msg,'_blank');});
+    send.addEventListener('click',function(){var chosen=[].map.call(grid.querySelectorAll('input:checked'),function(x){return x.dataset.product;});if(!chosen.length)return;var msg='Hello Chandu Jewellery, I want to enquire about:%0A- '+chosen.join('%0A- ');location.href='https://wa.me/918328634845?text='+msg;});
     document.querySelector('.catalog-close').addEventListener('click',function(){catalog.classList.remove('open');document.getElementById('collection').scrollIntoView({behavior:'smooth'});});
   });
 </script>
