@@ -11,6 +11,13 @@ window.ChanduProducts = (() => {
     orders: {title:'Special Orders', te:'ప్రత్యేక ఆర్డర్లు', items:[['Wedding Silver Gift Set','couple-rings.webp','వివాహ వెండి బహుమతి సెట్'],['Baby Silver Gift Set','baby-bowl.webp','బేబీ వెండి బహుమతి సెట్'],['Pooja Silver Kundulu','kundulu.webp','పూజ వెండి కుండ']]}
   };
   const slug = name => name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  // Fill these only from the shop's verified inventory. Null means unconfirmed.
+  const inventory = {};
+  const details = (category, name) => ({
+    code: category.toUpperCase() + '-' + slug(name).toUpperCase(),
+    weight: null, purity: null, stock: null, photos: [],
+    ...inventory[category + '/' + slug(name)]
+  });
   const link = (category, name) => {
     const url = new URL('product.html', document.baseURI);
     url.searchParams.set('category', category);
@@ -19,5 +26,5 @@ window.ChanduProducts = (() => {
   };
   const whatsapp = message => 'https://wa.me/918328634845?text=' + encodeURIComponent(message);
   const enquiry = (category, names) => 'Hello Chandu Jewellery, I want to enquire about:\n\n' + names.map(name => '• ' + name + '\nProduct link: ' + link(category, name)).join('\n\n') + '\n\nPlease share current price, weight and availability.';
-  return {categories, slug, link, whatsapp, enquiry};
+  return {categories, slug, link, whatsapp, enquiry, details};
 })();

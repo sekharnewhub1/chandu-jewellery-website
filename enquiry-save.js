@@ -16,7 +16,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const link = window.ChanduProducts.link(selected.dataset.category, product);
       requirement += (requirement ? '\n' : '') + 'Product link: ' + link;
     }
-    const payload = new URLSearchParams({name, phone, product, requirement});
+    const source = location.pathname.endsWith('contact.html') ? 'Contact Us' : 'Website quick enquiry';
+    requirement += (requirement ? '\n' : '') + 'Source: ' + source + '\nFollow-up: New\nOrder status: Not ordered';
+    const payload = new URLSearchParams({name, phone, product, requirement, source, followUp:'New', orderStatus:'Not ordered'});
     if (window.CHANDU_SHEETS_ENDPOINT) {
       fetch(window.CHANDU_SHEETS_ENDPOINT, {method:'POST', mode:'no-cors', body:payload, keepalive:true})
         .catch(error => console.error('Enquiry request could not be sent', error));

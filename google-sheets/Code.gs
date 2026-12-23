@@ -13,8 +13,11 @@ function doPost(e) {
     lock.waitLock(10000);
     var book = SpreadsheetApp.openById(id);
     var sheet = book.getSheetByName('Enquiries') || book.insertSheet('Enquiries');
-    if (sheet.getLastRow() === 0) sheet.appendRow(['Received', 'Name', 'Phone', 'Product', 'Requirement']);
-    sheet.appendRow([new Date(), safeCell(name), safeCell(phone), safeCell(product), safeCell(requirement)]);
+    if (sheet.getLastRow() === 0) sheet.appendRow(['Received', 'Name', 'Phone', 'Product', 'Requirement', 'Source', 'Follow-up status', 'Order status']);
+    sheet.appendRow([new Date(), safeCell(name), safeCell(phone), safeCell(product), safeCell(requirement),
+      safeCell(String(fields.source || 'Website').slice(0, 100)),
+      safeCell(String(fields.followUp || 'New').slice(0, 50)),
+      safeCell(String(fields.orderStatus || 'Not ordered').slice(0, 50))]);
     return response({ok:true});
   } catch (error) {
     console.error(error);
