@@ -1,10 +1,9 @@
-// Website reference codes. Weight, purity and stock require shop confirmation.
 window.CHANDU_INVENTORY = {
   "chains/classic-silver-chain": {
     "code": "CHAINS-CLASSIC-SILVER-CHAIN",
-    "weight": null,
-    "purity": null,
-    "stock": null,
+    "weight": "",
+    "purity": "",
+    "stock": "",
     "photos": []
   },
   "chains/silver-pendant-locket": {
