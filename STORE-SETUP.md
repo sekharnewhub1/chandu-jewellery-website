@@ -2,7 +2,9 @@
 
 ## Store dashboard and wishlist
 
-Open `admin.html` for the inventory editor and enquiry CSV tools. Inventory drafts are stored on the current device. Download `inventory.js` and replace the repository file to publish changes through GitHub Pages. The dashboard has no server login and does not store customer records on the site. Do not put customer CSV files in the repository.
+Open Admin Login from the homepage. Sign in with a GitHub fine-grained personal access token restricted to this repository with Contents read/write permission. The token is held in memory for this page session and sent to GitHub's API. Sign out or close the tab when finished. Inventory drafts stay on this device. Use Publish inventory to website to commit the saved draft to the main branch, or download `inventory.js` for manual publishing. GitHub Pages deploys the commit afterward.
+
+The dashboard is a public static page with a GitHub permission check for publishing. The sign-in screen does not provide server-side protection for browser-local drafts. Customer CSV files remain in browser memory and must never be committed to the repository. Use a trusted device and only enter tokens on the verified website URL.
 
 For enquiry tracking, save the private Sheet URL in the dashboard on your device. Export a CSV from that Sheet, import it into the dashboard, and update follow-up and order statuses. Download the updated CSV and transfer the edited status columns back to the private Sheet. CSV changes do not sync automatically. The existing live Apps Script needs the separate-column update described below.
 
