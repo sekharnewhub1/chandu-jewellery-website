@@ -1,5 +1,13 @@
 # Store setup
 
+## Store dashboard and wishlist
+
+Open `admin.html` for the inventory editor and enquiry CSV tools. Inventory drafts are stored on the current device. Download `inventory.js` and replace the repository file to publish changes through GitHub Pages. The dashboard has no server login and does not store customer records on the site. Do not put customer CSV files in the repository.
+
+For enquiry tracking, save the private Sheet URL in the dashboard on your device. Export a CSV from that Sheet, import it into the dashboard, and update follow-up and order statuses. Download the updated CSV and transfer the edited status columns back to the private Sheet. CSV changes do not sync automatically. The existing live Apps Script needs the separate-column update described below.
+
+Customers can save products from the catalogue or product page and open `wishlist.html`. Wishlists are local to the browser and device.
+
 ## Inventory
 
 Edit the `inventory` object in `products.js`. Keys use the category and product slug, for example `women/daily-wear-silver-chain`. Each entry may contain `code`, `weight`, `purity`, `stock` and `photos` (additional filenames in `assets/`). Use measured, shop-confirmed values. Blank values display a request to confirm with the store. Generated codes are website references until the shop supplies its own.

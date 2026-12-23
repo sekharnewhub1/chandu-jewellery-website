@@ -12,7 +12,7 @@ window.ChanduProducts = (() => {
   };
   const slug = name => name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   // Fill these only from the shop's verified inventory. Null means unconfirmed.
-  const inventory = {};
+  const inventory = window.CHANDU_INVENTORY || {};
   const details = (category, name) => ({
     code: category.toUpperCase() + '-' + slug(name).toUpperCase(),
     weight: null, purity: null, stock: null, photos: [],

@@ -29,15 +29,17 @@ async function run(){
   await cmd('Page.enable'); await cmd('Runtime.enable'); await cmd('Network.enable'); await cmd('Network.setBlockedURLs',{urls:['*://wa.me/*']});
   for(const width of [360,390,768]){
     await cmd('Emulation.setDeviceMetricsOverride',{width,height:800,deviceScaleFactor:2,mobile:true});
-    for(const page of ['index.html','catalogue.html?category=women','product.html?category=women&product=daily-wear-silver-chain','contact.html']){
+    for(const page of ['index.html','catalogue.html?category=women','product.html?category=women&product=daily-wear-silver-chain','contact.html','admin.html','wishlist.html']){
       await cmd('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/'+page});
       for(let i=0;i<60;i++){if(await evalJS('document.readyState === "complete" && location.href.includes('+JSON.stringify(page.split('?')[0])+')'))break;await sleep(100)}
       const result=await evalJS(`(()=>{const panel=document.querySelector('.chatbot-panel'), launch=document.querySelector('.chatbot-launcher'); if(launch)launch.click();const rect=panel?.getBoundingClientRect();const checks=[...document.querySelectorAll('.product input[type=checkbox]')];if(checks[0])checks[0].click();return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,bot:!!panel,botFits:!!rect&&rect.left>=0&&rect.right<=innerWidth&&rect.top>=0&&rect.bottom<=innerHeight,products:document.querySelectorAll('.product').length,selected:checks.filter(x=>x.checked).length,whatsappLinks:[...document.querySelectorAll('a[href*="wa.me"]')].length}})()`);
       const overflow=await evalJS(`[...document.querySelectorAll('*')].filter(e=>e.getBoundingClientRect().right> ${width}+1).slice(0,8).map(e=>[e.tagName,e.className,Math.round(e.getBoundingClientRect().right)])`);
       if(page.startsWith('catalogue')) {
+        const wish=await evalJS(`(()=>{const b=document.querySelector('#grid .wish-button');if(!b)return false;if(b.getAttribute('aria-pressed')==='true')b.click();b.click();return b.getAttribute('aria-pressed')==='true'&&JSON.parse(localStorage.getItem('chandu-wishlist-v1')).length>0})()`); console.log('Wishlist save',width,wish);
         lastWhatsApp=''; const flow=await evalJS(`(()=>{const b=document.getElementById('send');if(b&&!b.disabled)b.click();return {enabled:!!b&&!b.disabled}})()`); await sleep(250); flow.whatsapp=!!lastWhatsApp; flow.exactLink=decodeURIComponent(lastWhatsApp).includes('product.html?');
         console.log('Catalogue enquiry',width,JSON.stringify(flow));
       }
+      if(page==='admin.html') console.log('Admin controls',width,await evalJS(`!!document.querySelector('#inventory-product option') && !!document.querySelector('#csv-file')`));
       console.log(width,page,JSON.stringify(result),'overflow',JSON.stringify(overflow));
     }
   }
