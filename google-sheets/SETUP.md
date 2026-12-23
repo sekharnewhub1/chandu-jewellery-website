@@ -1,9 +1,7 @@
-# Google Sheets enquiry setup
+# Google Sheets enquiry connection
 
-The website currently opens WhatsApp and attempts a background Sheets request. A browser's opaque cross-origin response cannot confirm that a row was saved. The existing Googleusercontent URL is a redirect URL and is not a durable deployment address.
+The homepage and Contact Us forms send the enquiry to the existing Apps Script `/exec` deployment and open WhatsApp with the same details. The spreadsheet remains private. The deployment accepts submissions from anyone, using the owner's existing access.
 
-To configure a durable connection, create or open the intended spreadsheet and copy its ID from the URL. Open **Extensions → Apps Script**, paste `Code.gs`, and add a script property named `SPREADSHEET_ID` with that ID.
+The endpoint is configured in `sheets-config.js`. The browser uses a cross-origin background request, so it cannot read the response. Verify a clearly labelled test row in the sheet after changes to the deployment or form. A network failure may prevent saving even if WhatsApp opens.
 
-Deploy the script as a web app, running as the spreadsheet owner, with access that permits public website submissions. Copy the deployment URL ending in `/exec` into `sheets-config.js` and publish the change. Review your organization's access and privacy requirements before enabling public submissions.
-
-Submit a clearly marked test enquiry and check the **Enquiries** tab. The website opens WhatsApp separately. The browser cannot verify a successful save from the opaque response, so check the sheet after deployment. Restrict access to the spreadsheet and monitor unwanted submissions.
+If replacing the deployment, update the `/exec` URL in `sheets-config.js` and publish the website. Keep the spreadsheet ID and customer records out of the public repository. `Code.gs` is a setup template for a new deployment using a private `SPREADSHEET_ID` script property.
