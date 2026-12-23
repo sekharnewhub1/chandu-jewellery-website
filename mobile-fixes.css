@@ -1,0 +1,11 @@
+/* Keep small screens and the enquiry assistant usable. */
+@media (max-width: 760px) {
+  .care-section .care-grid { grid-template-columns: minmax(0, 1fr); }
+  .care-card, .product-controls > * { min-width: 0; }
+  .product-controls > input, .product-controls > select { max-width: 100%; }
+  .chatbot-panel { max-height: calc(100dvh - 100px); overflow-y: auto; }
+  .chatbot-options button, .chatbot-send, .chatbot-product { min-height: 44px; }
+  body:has(.mobile-cta) .chatbot-launcher { bottom: 88px; }
+  body:has(.mobile-cta) .chatbot-panel { bottom: 144px; max-height: calc(100dvh - 156px); }
+  body:has(.mobile-cta) { padding-bottom: 76px; }
+}
