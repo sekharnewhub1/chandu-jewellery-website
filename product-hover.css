@@ -1,115 +1,56 @@
-.product {
+.product-preview {
   position: relative;
+  overflow: hidden;
   isolation: isolate;
-  transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
 }
-
-.product > img {
+.product-preview > img {
+  display: block;
+  width: 100%;
   transform: scale(1);
-  transition: transform 420ms cubic-bezier(.2,.7,.2,1), filter 260ms ease;
+  transition: transform 480ms cubic-bezier(.2,.7,.2,1);
 }
-
-.product-hover-details {
+.product-preview .product-hover-details {
   position: absolute;
   inset: auto 0 0;
-  z-index: 2;
-  padding: 20px;
-  background: linear-gradient(180deg, rgb(23 17 22 / 94%), #171116 35%);
+  padding: 14px 16px;
+  background: linear-gradient(180deg, rgb(23 17 22 / 90%), #171116 32%);
+  color: #fff8f1;
   border-top: 1px solid rgb(216 166 111 / 55%);
   opacity: 0;
-  transform: translateY(12px);
   visibility: hidden;
-  pointer-events: none;
+  transform: translateY(10px);
   transition: opacity 220ms ease, transform 220ms ease, visibility 220ms;
 }
-
-.product-hover-details h3 {
-  margin: 0 0 7px;
-  color: #fff8f1;
-  font: 600 24px/1.15 'Cormorant Garamond', Georgia, serif;
-}
-
-.product-hover-details p {
-  margin: 0 0 10px;
-  color: #d0c2c5;
-  font-size: 12px;
-  line-height: 1.55;
-}
-
-.product-hover-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px 14px;
-  margin-bottom: 14px;
-  color: #f6d4a1;
-  font-size: 11px;
-}
-
-.product-hover-select {
+.product-hover-details h3 { margin: 0 0 4px; font: 600 22px/1.1 'Cormorant Garamond', Georgia, serif; }
+.product-hover-details p { margin: 0 0 6px; color: #e1d5d6; font: 12px/1.4 Manrope, Arial, sans-serif; }
+.product-hover-meta { color: #f6d4a1; font: 11px/1.4 Manrope, Arial, sans-serif; }
+.product-hover-action, .product-details-toggle {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 7px 12px;
   border: 1px solid #d8a66f;
   border-radius: 999px;
-  padding: 9px 13px;
   background: #d8a66f;
   color: #21151c;
   font: 700 11px Manrope, Arial, sans-serif;
-  cursor: pointer;
-  pointer-events: auto;
-}
-
-.product-details-toggle {
-  display: none;
-  margin-top: 12px;
-  border: 1px solid #d8a66f;
-  border-radius: 999px;
-  padding: 9px 13px;
-  background: transparent;
-  color: #f6d4a1;
-  font: 700 11px Manrope, Arial, sans-serif;
+  text-decoration: none;
   cursor: pointer;
 }
-
-.product:focus-within,
-.product:hover,
-.product.details-open {
-  border-color: #d8a66f;
-  box-shadow: 0 14px 34px rgb(0 0 0 / 24%);
-}
-
-.product:hover > img,
-.product:focus-within > img,
-.product.details-open > img {
-  transform: scale(1.035);
-  filter: brightness(.88);
-}
-
-.product:hover .product-hover-details,
-.product:focus-within .product-hover-details,
-.product.details-open .product-hover-details {
-  opacity: 1;
-  transform: translateY(0);
-  visibility: visible;
-  pointer-events: auto;
-}
-
-@media (hover: none), (max-width: 700px) {
-  .product-details-toggle { display: inline-flex; }
-  .product-hover-details {
-    position: static;
-    display: none;
-    opacity: 1;
-    transform: none;
-    visibility: visible;
-    pointer-events: auto;
-    border-top: 1px solid rgb(216 166 111 / 35%);
+.product-details-toggle { display: none; background: transparent; color: #f6d4a1; }
+.product-hover-action:focus-visible, .product-details-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) and (min-width: 701px) {
+  .product:hover .product-preview > img, .extra-card:hover .product-preview > img,
+  .product:has(:focus-visible) .product-preview > img, .extra-card:has(:focus-visible) .product-preview > img { transform: scale(1.045); }
+  .product:hover .product-hover-details, .extra-card:hover .product-hover-details,
+  .product:has(:focus-visible) .product-hover-details, .extra-card:has(:focus-visible) .product-hover-details {
+    opacity: 1; visibility: visible; transform: translateY(0);
   }
-  .product.details-open .product-hover-details { display: block; }
-  .product:hover > img,
-  .product:focus-within > img,
-  .product.details-open > img { transform: none; }
 }
-
+@media (hover: none), (pointer: coarse), (max-width: 700px) {
+  .product-details-toggle { display: inline-block; }
+  .product-preview .product-hover-details { display: none; position: static; opacity: 1; visibility: visible; transform: none; }
+  .details-open .product-hover-details { display: block; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .product,
-  .product > img,
-  .product-hover-details { transition: none; }
+  .product-preview > img, .product-preview .product-hover-details { transition: none; }
 }
