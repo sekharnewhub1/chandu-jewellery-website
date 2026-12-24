@@ -15,6 +15,12 @@
 
 /* The homepage feature is a background image, so scale its own layer. */
 .hero .hero-art {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  width: 100%;
+  text-align: left;
+  cursor: zoom-in;
   background-image: none !important;
   background-color: #21151c;
   isolation: isolate;
@@ -30,14 +36,62 @@
   transition: transform 550ms cubic-bezier(.2,.7,.2,1);
 }
 .hero .hero-art::before, .hero .hero-note { z-index: 1; }
+.hero .hero-art::before, .hero .hero-note { transition: opacity 180ms ease; }
+.hero .hero-art::after, .product-preview > img, .image-zoom-frame > img,
+.premium-gallery-card img, .photo-stage img {
+  transform-origin: var(--zoom-x, 50%) var(--zoom-y, 50%);
+}
+.zoom-trigger { cursor: zoom-in; }
+.zoom-trigger:focus-visible, .hero-art:focus-visible { outline: 3px solid #e4b96e; outline-offset: -4px; }
+.premium-gallery-card::after, .premium-gallery-card span,
+.product-preview .product-hover-details,
+.product:hover .product-preview .product-hover-details,
+.extra-card:hover .product-preview .product-hover-details { pointer-events: none; }
+.product-preview .product-hover-action { pointer-events: auto; }
 
 @media (hover: hover) and (pointer: fine) {
   .hero .hero-art:hover::after,
   .image-zoom-frame:hover > img,
   .premium-gallery-card:hover img,
   .product-preview:hover > img {
-    transform: scale(1.09);
+    transform: scale(1.55);
   }
+  .hero .hero-art:hover::after { transform: scale(1.7); }
+  .hero .hero-art:hover::before, .hero .hero-art:hover .hero-note { opacity: 0; }
+}
+
+.photo-viewer {
+  width: fit-content;
+  max-width: 96vw;
+  max-height: 94dvh;
+  box-sizing: border-box;
+  margin: auto;
+  padding: 10px;
+  color: #fff8f1;
+  background: #21151c;
+  border: 1px solid #916f52;
+  border-radius: 16px;
+  box-shadow: 0 22px 75px #0008;
+}
+.photo-viewer::backdrop { background: rgb(14 9 13 / 90%); }
+html:has(.photo-viewer[open]) { overflow: hidden; }
+.photo-toolbar { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+.photo-toolbar strong { margin-right: auto; font: 600 16px/1.25 Georgia, serif; }
+.photo-toolbar button {
+  flex: none; border: 1px solid #b79364; border-radius: 20px; background: #33232a;
+  color: #fff2e1; min-height: 40px; padding: 6px 12px; cursor: pointer;
+}
+.photo-toolbar [aria-pressed="true"] { color: #21151c; background: #e4b96e; }
+.photo-stage {
+  overflow: hidden; border-radius: 8px; background: #130e11;
+  width: min(88vw, calc(73dvh * var(--ratio, 1)));
+  aspect-ratio: var(--ratio, 1);
+}
+.photo-stage img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.photo-stage.magnified { touch-action: none; cursor: move; }
+.photo-stage.magnified img { transform: scale(2); }
+@media (prefers-reduced-motion: no-preference) {
+  .photo-stage img { transition: transform 220ms ease; }
 }
 .image-zoom-frame:focus-within > img,
 .premium-gallery-card:focus-within img { transform: scale(1.09); }

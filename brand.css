@@ -1,0 +1,25 @@
+.cj-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.cj-emblem {
+  position: relative;
+  flex: none;
+  display: inline-block;
+  width: clamp(38px, 4vw, 52px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid #d8a66f;
+  border-radius: 50%;
+  background: #faf7f2;
+}
+/* Frame the monogram beside the written shop name. */
+.cj-emblem img {
+  position: absolute;
+  width: 158%;
+  height: auto;
+  max-width: none;
+  left: -29%;
+  top: -12%;
+}
