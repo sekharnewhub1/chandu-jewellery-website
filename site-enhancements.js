@@ -1,5 +1,5 @@
 // Set the store's GA4 Measurement ID after configuring consent requirements.
-window.CHANDU_GA_ID = ''; // e.g. G-XXXXXXXXXX
+window.CHANDU_GA_ID = 'G-23NP0VM28G';
 window.CHANDU_MAPS_URL = ''; // Paste the verified Google Maps share link.
 window.CHANDU_REVIEWS_URL = ''; // Paste the shop's Google review link.
 (() => {
