@@ -4,6 +4,20 @@ window.CHANDU_MAPS_URL = ''; // Paste the verified Google Maps share link.
 window.CHANDU_REVIEWS_URL = ''; // Paste the shop's Google review link.
 (() => {
   document.addEventListener('DOMContentLoaded', () => {
+    const productName = document.querySelector('#name');
+    if (productName && productName.textContent.trim() === 'Silver Kundulu Gift') {
+      const details = document.querySelector('#detail');
+      const list = details?.querySelector('ul');
+      if (list && !details.querySelector('.live-price-box')) {
+        const box = document.createElement('li');
+        box.className = 'live-price-box';
+        box.innerHTML = '<strong>Offer: 10% discount · Stock: Available</strong><br><label>Choose weight: <select class="weight-choice">' + [15,20,25,30,35,40,45,50].map(w => '<option value="' + w + '">' + w + ' grams</option>').join('') + '</select></label><br><span class="price-result"></span>';
+        list.appendChild(box);
+        const select = box.querySelector('.weight-choice'), result = box.querySelector('.price-result');
+        const update = () => { const weight = Number(select.value), total = weight * 157 + 100, offer = total * .9; result.textContent = '₹157/g × ' + weight + 'g + ₹100 making = ₹' + total.toFixed(0) + ' · Offer price: ₹' + offer.toFixed(0); };
+        select.addEventListener('change', update); update();
+      }
+    }
     if (window.CHANDU_MAPS_URL) document.querySelectorAll('a[href*="google.com/maps"]').forEach(a => { a.href = window.CHANDU_MAPS_URL; });
     if (window.CHANDU_REVIEWS_URL) document.querySelectorAll('#reviews a').forEach(a => { a.href = window.CHANDU_REVIEWS_URL; });
     const category = new URLSearchParams(location.search).get('category') || 'chains';
