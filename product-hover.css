@@ -38,6 +38,8 @@
 }
 .product-details-toggle { display: none; background: transparent; color: #f6d4a1; }
 .product-hover-action:focus-visible, .product-details-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.product-details-link { vertical-align: middle; margin-right: 12px; white-space: nowrap; }
+.body > .wish-button { vertical-align: middle; margin: 10px 0 4px; white-space: nowrap; }
 @media (hover: hover) and (pointer: fine) and (min-width: 701px) {
   .product:hover .product-preview > img, .extra-card:hover .product-preview > img,
   .product:has(:focus-visible) .product-preview > img, .extra-card:has(:focus-visible) .product-preview > img { transform: scale(1.045); }
