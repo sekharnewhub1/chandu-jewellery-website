@@ -1,0 +1,48 @@
+/* Keep the photo clipped while its contents scale on hover. */
+.image-zoom-frame {
+  overflow: hidden;
+  border-radius: 11px;
+}
+.image-zoom-frame > img,
+.premium-gallery-card img,
+.product-preview > img {
+  display: block;
+  transform: scale(1);
+  transition: transform 450ms cubic-bezier(.2,.7,.2,1);
+}
+.image-zoom-frame.collection-frame { margin-bottom: 16px; }
+.image-zoom-frame > .collection-photo { margin-bottom: 0; }
+
+/* The homepage feature is a background image, so scale its own layer. */
+.hero .hero-art {
+  background-image: none !important;
+  background-color: #21151c;
+  isolation: isolate;
+}
+.hero .hero-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg,#24172266,#17111633), url('assets/gallery-chain.webp') center / cover;
+  transform: scale(1);
+  transition: transform 550ms cubic-bezier(.2,.7,.2,1);
+}
+.hero .hero-art::before, .hero .hero-note { z-index: 1; }
+
+@media (hover: hover) and (pointer: fine) {
+  .hero .hero-art:hover::after,
+  .image-zoom-frame:hover > img,
+  .premium-gallery-card:hover img,
+  .product-preview:hover > img {
+    transform: scale(1.09);
+  }
+}
+.image-zoom-frame:focus-within > img,
+.premium-gallery-card:focus-within img { transform: scale(1.09); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .hero-art::after, .image-zoom-frame > img,
+  .premium-gallery-card img, .product-preview > img { transition: none; }
+}
