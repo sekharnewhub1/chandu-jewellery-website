@@ -37,16 +37,17 @@ window.CHANDU_REVIEWS_URL = ''; // Paste the shop's Google review link.
       if (!detail.querySelector('.offer-note')) { const note = document.createElement('div'); note.className = 'offer-note'; note.textContent = '10% offer available · Final price confirmed on WhatsApp'; detail.querySelector('p')?.after(note); }
       const weightItem = [...detail.querySelectorAll('li')].find(item => item.textContent.toLowerCase().startsWith('weight:'));
       if (weightItem) weightItem.textContent = category === 'anklets' ? 'Weight: 60 grams' : 'Weight: 15–50 grams';
+      detail.querySelectorAll('li').forEach(item => { if (/^Purity:/i.test(item.textContent)) item.textContent = 'Purity: 70%'; if (/^Stock:/i.test(item.textContent)) item.textContent = 'Stock: Available'; });
       const list = detail.querySelector('ul');
       if (list && !detail.querySelector('.pricing-info')) { const pricing = document.createElement('li'); pricing.className = 'pricing-info'; pricing.textContent = 'Purity: 70% · Rate: ₹157/g · Making charges: ₹100 · Stock: Available · 10% offer'; list.append(pricing); }
       if (list && !detail.querySelector('.price-selector')) {
         const box = document.createElement('div'); box.className = 'price-selector';
         const weights = category === 'anklets' ? [60] : [15,20,25,30,35,40,45,50];
-        box.innerHTML = '<label>Choose weight <select class="weight-choice">' + weights.map(w => '<option value="' + w + '">' + w + ' grams</option>').join('') + '</select></label><label>Discount code <select class="discount-choice"><option value="0">No code</option><option value="10">CJ10PERCENT — 10% OFF</option><option value="15">CJ15PERCENT — 15% OFF</option></select></label><strong class="calculated-price"></strong>';
+        box.innerHTML = '<label>Choose weight <select class="weight-choice">' + weights.map(w => '<option value="' + w + '">' + w + ' grams</option>').join('') + '</select></label><strong class="discount-label"></strong><strong class="calculated-price"></strong>';
         detail.querySelector('p')?.after(box);
-        const weight = box.querySelector('.weight-choice'), discount = box.querySelector('.discount-choice'), total = box.querySelector('.calculated-price'), enquiry = detail.querySelector('#enquire');
-        const updatePrice = () => { const grams = Number(weight.value), rate = 157, making = 100, subtotal = grams * rate + making, percent = Number(discount.value), final = Math.round(subtotal * (1 - percent / 100)); total.textContent = '₹' + final + ' final · Base ₹' + subtotal + ' · ' + percent + '% discount'; if (enquiry) enquiry.href = 'https://wa.me/918328634845?text=' + encodeURIComponent('Hello Chandu Jewellery, I want to enquire about ' + productName.textContent.trim() + '.\nWeight: ' + grams + ' grams\nPurity: 70%\nRate: ₹157/g\nMaking charges: ₹100\nDiscount: ' + percent + '%\nFinal estimated amount: ₹' + final + '\nStock: Available'); };
-        weight.addEventListener('change', updatePrice); discount.addEventListener('change', updatePrice); updatePrice();
+        const weight = box.querySelector('.weight-choice'), label = box.querySelector('.discount-label'), total = box.querySelector('.calculated-price'), enquiry = detail.querySelector('#enquire');
+        const updatePrice = () => { const grams = Number(weight.value), rate = 157, making = 100, subtotal = grams * rate + making, percent = grams > 40 ? 15 : 10, final = Math.round(subtotal * (1 - percent / 100)); label.textContent = percent + '% automatic offer'; total.textContent = '₹' + final + ' final · Base ₹' + subtotal + ' · Saved ₹' + (subtotal - final); if (enquiry) enquiry.href = 'https://wa.me/918328634845?text=' + encodeURIComponent('Hello Chandu Jewellery, I want to enquire about ' + productName.textContent.trim() + '.\nWeight: ' + grams + ' grams\nPurity: 70%\nRate: ₹157/g\nMaking charges: ₹100\nAutomatic discount: ' + percent + '%\nFinal estimated amount: ₹' + final + '\nStock: Available'); };
+        weight.addEventListener('change', updatePrice); updatePrice();
       }
     });
     document.querySelectorAll('#new-arrivals .status').forEach(badge => { badge.textContent = 'Design reference'; });
