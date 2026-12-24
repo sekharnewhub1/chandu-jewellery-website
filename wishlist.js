@@ -33,7 +33,15 @@
     const name = document.getElementById('name')?.textContent.trim();
     if (name && ChanduProducts.categories[category]) { saveRecent(id(category, name)); document.getElementById('enquire')?.after(button(category, name)); }
     if (document.getElementById('wish-list')) render();
-    if (document.getElementById('grid')) renderRecent();
+    if (document.getElementById('grid')) {
+      renderRecent();
+      document.getElementById('grid').addEventListener('click', event => {
+        const card = event.target.closest('.product');
+        const name = card?.querySelector('h2')?.textContent.trim();
+        const category = new URLSearchParams(location.search).get('category') || 'chains';
+        if (name && ChanduProducts.categories[category]) { saveRecent(id(category, name)); document.querySelector('.recent-products')?.remove(); renderRecent(); }
+      });
+    }
   });
   function render() {
     const list = document.getElementById('wish-list'); list.replaceChildren();
