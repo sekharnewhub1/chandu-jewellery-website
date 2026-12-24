@@ -16,7 +16,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     if (!window.ChanduProducts) return;
     const style = document.createElement('style');
-    style.textContent = '.wish-button,.wish-link{display:inline-block;margin:10px 6px 4px 0;padding:9px 13px;border:1px solid #d8a66f;border-radius:999px;background:#21151c;color:#f6d4a1;font:700 13px Arial,sans-serif;text-decoration:none;cursor:pointer}.wish-button[aria-pressed=true]{background:#d8a66f;color:#21151c}.wish-button:focus-visible,.wish-link:focus-visible{outline:3px solid white;outline-offset:2px}';
+    style.textContent = '.wish-button,.wish-link{display:inline-block;margin:10px 6px 4px 0;padding:9px 13px;border:1px solid #d8a66f;border-radius:999px;background:#21151c;color:#f6d4a1;font:700 13px Arial,sans-serif;text-decoration:none;cursor:pointer}.wish-button[aria-pressed=true]{background:#d8a66f;color:#21151c}.wish-button:focus-visible,.wish-link:focus-visible{outline:3px solid white;outline-offset:2px}.wish-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:start}.wish-card{padding:14px;overflow:hidden}.wish-card img{width:100%;height:220px;aspect-ratio:auto;object-fit:cover;object-position:center;border-radius:10px}.wish-card>a{font:600 24px Georgia,serif;color:#fff8f1;text-decoration:none}.wish-card>a:hover{color:#f6d4a1}.wish-card .wish-button{margin-top:2px}';
     document.head.appendChild(style);
     const nav = document.querySelector('nav .navlinks, header .actions, nav');
     const link = document.createElement('a'); link.className = 'wish-link'; link.href = 'wishlist.html'; link.textContent = '♡ Wishlist';
