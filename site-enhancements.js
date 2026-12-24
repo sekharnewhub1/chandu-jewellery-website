@@ -4,7 +4,7 @@ window.CHANDU_MAPS_URL = ''; // Paste the verified Google Maps share link.
 window.CHANDU_REVIEWS_URL = ''; // Paste the shop's Google review link.
 (() => {
   document.addEventListener('DOMContentLoaded', () => {
-    if (!document.getElementById('offer-styles')) { const style = document.createElement('style'); style.id = 'offer-styles'; style.textContent = '.offer-badge{display:inline-block;margin:0 0 8px;padding:5px 9px;border-radius:999px;background:#8f2948;color:#fff1e7;font:800 10px Manrope,Arial,sans-serif;letter-spacing:.5px}.offer-note{display:inline-block;margin:8px 0 14px;padding:8px 11px;border:1px solid #d8a66f;background:#492735;color:#ffe0b8;border-radius:999px;font-size:12px;font-weight:700}.product-meta{display:block;margin-top:8px;color:#f6d4a1;font-size:11px;line-height:1.5}.pricing-info{color:#f6d4a1}'; document.head.appendChild(style); }
+    if (!document.getElementById('offer-styles')) { const style = document.createElement('style'); style.id = 'offer-styles'; style.textContent = '.offer-badge{display:inline-block;margin:0 0 8px;padding:5px 9px;border-radius:999px;background:#8f2948;color:#fff1e7;font:800 10px Manrope,Arial,sans-serif;letter-spacing:.5px}.offer-note{display:inline-block;margin:8px 0 14px;padding:8px 11px;border:1px solid #d8a66f;background:#492735;color:#ffe0b8;border-radius:999px;font-size:12px;font-weight:700}.product-meta{display:block;margin-top:8px;color:#f6d4a1;font-size:11px;line-height:1.5}.pricing-info{color:#f6d4a1}.price-selector{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0;padding:12px;border:1px solid #d8a66f66;border-radius:12px;background:#281b23}.price-selector label{display:grid;gap:5px;color:#f6d4a1;font-size:12px;font-weight:700}.price-selector select{padding:9px;border:1px solid #d8a66f;background:#21151c;color:#fff8f1;border-radius:8px}.calculated-price{grid-column:1/-1;color:#ffe0b8;font-size:15px}@media(max-width:600px){.price-selector{grid-template-columns:1fr}}'; document.head.appendChild(style); }
     const productName = document.querySelector('#name');
     if (productName && productName.textContent.trim() === 'Silver Kundulu Gift') {
       const details = document.querySelector('#detail');
@@ -39,6 +39,15 @@ window.CHANDU_REVIEWS_URL = ''; // Paste the shop's Google review link.
       if (weightItem) weightItem.textContent = category === 'anklets' ? 'Weight: 60 grams' : 'Weight: 15–50 grams';
       const list = detail.querySelector('ul');
       if (list && !detail.querySelector('.pricing-info')) { const pricing = document.createElement('li'); pricing.className = 'pricing-info'; pricing.textContent = 'Purity: 70% · Rate: ₹157/g · Making charges: ₹100 · Stock: Available · 10% offer'; list.append(pricing); }
+      if (list && !detail.querySelector('.price-selector')) {
+        const box = document.createElement('div'); box.className = 'price-selector';
+        const weights = category === 'anklets' ? [60] : [15,20,25,30,35,40,45,50];
+        box.innerHTML = '<label>Choose weight <select class="weight-choice">' + weights.map(w => '<option value="' + w + '">' + w + ' grams</option>').join('') + '</select></label><label>Discount code <select class="discount-choice"><option value="0">No code</option><option value="10">SAVE10 — 10% off</option><option value="15">SAVE15 — 15% off</option></select></label><strong class="calculated-price"></strong>';
+        detail.querySelector('p')?.after(box);
+        const weight = box.querySelector('.weight-choice'), discount = box.querySelector('.discount-choice'), total = box.querySelector('.calculated-price'), enquiry = detail.querySelector('#enquire');
+        const updatePrice = () => { const grams = Number(weight.value), rate = 157, making = 100, subtotal = grams * rate + making, percent = Number(discount.value), final = Math.round(subtotal * (1 - percent / 100)); total.textContent = '₹' + final + ' final · Base ₹' + subtotal + ' · ' + percent + '% discount'; if (enquiry) enquiry.href = 'https://wa.me/918328634845?text=' + encodeURIComponent('Hello Chandu Jewellery, I want to enquire about ' + productName.textContent.trim() + '.\nWeight: ' + grams + ' grams\nPurity: 70%\nRate: ₹157/g\nMaking charges: ₹100\nDiscount: ' + percent + '%\nFinal estimated amount: ₹' + final + '\nStock: Available'); };
+        weight.addEventListener('change', updatePrice); discount.addEventListener('change', updatePrice); updatePrice();
+      }
     });
     document.querySelectorAll('#new-arrivals .status').forEach(badge => { badge.textContent = 'Design reference'; });
   });
