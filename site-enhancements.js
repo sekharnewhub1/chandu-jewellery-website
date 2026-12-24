@@ -30,7 +30,7 @@ window.CHANDU_REVIEWS_URL = ''; // Paste the shop's Google review link.
       if (badge) badge.textContent = info.stock || 'Confirm availability';
       const weight = card.querySelector('.product-weight');
       if (weight) weight.textContent = category === 'anklets' ? 'Weight: 40–100 grams' : 'Weight: 15–50 grams';
-      if (!card.querySelector('.product-meta')) { const meta = document.createElement('small'); meta.className = 'product-meta'; meta.textContent = 'Purity: 70% · Rate: ₹157/g · Making: ₹100 · Stock: Available'; card.querySelector('.body')?.append(meta); }
+      card.querySelector('.product-meta')?.remove();
       if (!card.querySelector('.offer-badge')) { const offer = document.createElement('span'); offer.className = 'offer-badge'; offer.textContent = '10% OFFER'; card.querySelector('.body')?.prepend(offer); }
     });
     document.querySelectorAll('#detail').forEach(detail => {
