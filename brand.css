@@ -12,7 +12,7 @@
   overflow: hidden;
   border: 1px solid #d8a66f;
   border-radius: 50%;
-  background: #faf7f2;
+  background: linear-gradient(145deg, #302044, #171116);
 }
 /* Frame the monogram beside the written shop name. */
 .cj-emblem img {
@@ -22,4 +22,5 @@
   max-width: none;
   left: -29%;
   top: -12%;
+  mix-blend-mode: normal;
 }
