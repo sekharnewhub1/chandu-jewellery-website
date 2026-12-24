@@ -28,10 +28,14 @@ window.CHANDU_REVIEWS_URL = ''; // Paste the shop's Google review link.
       const info = ChanduProducts.details(category, name);
       const badge = card.querySelector('.product-badge');
       if (badge) badge.textContent = info.stock || 'Confirm availability';
+      const weight = card.querySelector('.product-weight');
+      if (weight) weight.textContent = category === 'anklets' ? 'Weight: 60 grams' : 'Weight: 15–50 grams';
       if (!card.querySelector('.offer-badge')) { const offer = document.createElement('span'); offer.className = 'offer-badge'; offer.textContent = '10% OFFER'; card.querySelector('.body')?.prepend(offer); }
     });
     document.querySelectorAll('#detail').forEach(detail => {
       if (!detail.querySelector('.offer-note')) { const note = document.createElement('div'); note.className = 'offer-note'; note.textContent = '10% offer available · Final price confirmed on WhatsApp'; detail.querySelector('p')?.after(note); }
+      const weightItem = [...detail.querySelectorAll('li')].find(item => item.textContent.toLowerCase().startsWith('weight:'));
+      if (weightItem) weightItem.textContent = category === 'anklets' ? 'Weight: 60 grams' : 'Weight: 15–50 grams';
     });
     document.querySelectorAll('#new-arrivals .status').forEach(badge => { badge.textContent = 'Design reference'; });
   });
