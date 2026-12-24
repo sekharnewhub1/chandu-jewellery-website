@@ -4,7 +4,7 @@ window.CHANDU_MAPS_URL = ''; // Paste the verified Google Maps share link.
 window.CHANDU_REVIEWS_URL = ''; // Paste the shop's Google review link.
 (() => {
   document.addEventListener('DOMContentLoaded', () => {
-    if (!document.getElementById('offer-styles')) { const style = document.createElement('style'); style.id = 'offer-styles'; style.textContent = '.offer-badge{display:inline-block;margin:0 0 8px;padding:5px 9px;border-radius:999px;background:#8f2948;color:#fff1e7;font:800 10px Manrope,Arial,sans-serif;letter-spacing:.5px}.offer-note{display:inline-block;margin:8px 0 14px;padding:8px 11px;border:1px solid #d8a66f;background:#492735;color:#ffe0b8;border-radius:999px;font-size:12px;font-weight:700}'; document.head.appendChild(style); }
+    if (!document.getElementById('offer-styles')) { const style = document.createElement('style'); style.id = 'offer-styles'; style.textContent = '.offer-badge{display:inline-block;margin:0 0 8px;padding:5px 9px;border-radius:999px;background:#8f2948;color:#fff1e7;font:800 10px Manrope,Arial,sans-serif;letter-spacing:.5px}.offer-note{display:inline-block;margin:8px 0 14px;padding:8px 11px;border:1px solid #d8a66f;background:#492735;color:#ffe0b8;border-radius:999px;font-size:12px;font-weight:700}.product-meta{display:block;margin-top:8px;color:#f6d4a1;font-size:11px;line-height:1.5}.pricing-info{color:#f6d4a1}'; document.head.appendChild(style); }
     const productName = document.querySelector('#name');
     if (productName && productName.textContent.trim() === 'Silver Kundulu Gift') {
       const details = document.querySelector('#detail');
@@ -30,12 +30,15 @@ window.CHANDU_REVIEWS_URL = ''; // Paste the shop's Google review link.
       if (badge) badge.textContent = info.stock || 'Confirm availability';
       const weight = card.querySelector('.product-weight');
       if (weight) weight.textContent = category === 'anklets' ? 'Weight: 60 grams' : 'Weight: 15–50 grams';
+      if (!card.querySelector('.product-meta')) { const meta = document.createElement('small'); meta.className = 'product-meta'; meta.textContent = 'Purity: 70% · Rate: ₹157/g · Making: ₹100 · Stock: Available'; card.querySelector('.body')?.append(meta); }
       if (!card.querySelector('.offer-badge')) { const offer = document.createElement('span'); offer.className = 'offer-badge'; offer.textContent = '10% OFFER'; card.querySelector('.body')?.prepend(offer); }
     });
     document.querySelectorAll('#detail').forEach(detail => {
       if (!detail.querySelector('.offer-note')) { const note = document.createElement('div'); note.className = 'offer-note'; note.textContent = '10% offer available · Final price confirmed on WhatsApp'; detail.querySelector('p')?.after(note); }
       const weightItem = [...detail.querySelectorAll('li')].find(item => item.textContent.toLowerCase().startsWith('weight:'));
       if (weightItem) weightItem.textContent = category === 'anklets' ? 'Weight: 60 grams' : 'Weight: 15–50 grams';
+      const list = detail.querySelector('ul');
+      if (list && !detail.querySelector('.pricing-info')) { const pricing = document.createElement('li'); pricing.className = 'pricing-info'; pricing.textContent = 'Purity: 70% · Rate: ₹157/g · Making charges: ₹100 · Stock: Available · 10% offer'; list.append(pricing); }
     });
     document.querySelectorAll('#new-arrivals .status').forEach(badge => { badge.textContent = 'Design reference'; });
   });
